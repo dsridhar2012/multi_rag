@@ -1,2 +1,3 @@
+make reset  : to remove existing venv, install new and set it and run it
 make clean  # to remove previous builds including environemnt
 make env    # for creating a virtual environment

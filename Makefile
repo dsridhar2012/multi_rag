@@ -16,7 +16,7 @@ env:
 	pyenv install -s $(PYTHON_VERSION)
 	pyenv local $(PYTHON_VERSION)
 	@echo "➡ Creating virtual environment..."
-	$(PYTHON_VERSION) -m venv $(VENV)
+	pyenv exec python -m venv $(VENV)
 	@echo "✔ Virtual environment created using Python $(PYTHON_VERSION)"
 	@echo "Run: source venv/bin/activate"
 
