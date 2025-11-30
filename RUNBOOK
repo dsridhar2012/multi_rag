@@ -1,0 +1,2 @@
+make clean  # to remove previous builds including environemnt
+make env    # for creating a virtual environment

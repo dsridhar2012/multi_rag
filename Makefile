@@ -1,0 +1,54 @@
+# -----------------------------------------
+#  Multi-RAG Project Makefile
+# -----------------------------------------
+
+# Python version that supports torch + transformers
+PYTHON_VERSION=3.10.12
+VENV=venv
+
+# -----------------------------------------
+# Setup Environment
+# -----------------------------------------
+
+# Create virtual environment using pyenv Python
+env:
+	@echo "➡ Setting Python version to $(PYTHON_VERSION)"
+	pyenv install -s $(PYTHON_VERSION)
+	pyenv local $(PYTHON_VERSION)
+	@echo "➡ Creating virtual environment..."
+	$(PYTHON_VERSION) -m venv $(VENV)
+	@echo "✔ Virtual environment created using Python $(PYTHON_VERSION)"
+	@echo "Run: source venv/bin/activate"
+
+# Install dependencies
+install:
+	@if [ ! -d "$(VENV)" ]; then echo "❌ Virtual env not found! Run 'make env' first."; exit 1; fi
+	@echo "➡ Upgrading pip..."
+	. $(VENV)/bin/activate && pip install --upgrade pip
+	@echo "➡ Installing requirements..."
+	. $(VENV)/bin/activate && pip install -r requirements.txt
+	@echo "✔ All requirements installed."
+
+# Run FastAPI app
+run:
+	@if [ ! -d "$(VENV)" ]; then echo "❌ Virtual env not found! Run 'make env' first."; exit 1; fi
+	@echo "➡ Starting FastAPI server..."
+	. $(VENV)/bin/activate && uvicorn app:app --reload --port 8000
+
+# Code formatting
+format:
+	. $(VENV)/bin/activate && black .
+
+# Linting
+lint:
+	. $(VENV)/bin/activate && flake8 .
+
+# Remove virtual environment
+clean:
+	@echo "➡ Removing virtual environment..."
+	rm -rf $(VENV)
+	@echo "✔ Removed virtual environment."
+
+# Full reset
+reset: clean env install
+	@echo "✔ Environment reset complete."
