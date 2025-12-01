@@ -7,7 +7,7 @@ import shlex
 from settings import SETTINGS
 
 
-def generate(prompt: str, max_tokens:int=512, temp:float=0.0):
+def generate(prompt: str, max_tokens: int = 512, temp: float = 0.0):
     cmd = [
         SETTINGS['LLAMA_CPP_BIN'],
         "-m", SETTINGS['MODEL_PATH'],
@@ -17,11 +17,11 @@ def generate(prompt: str, max_tokens:int=512, temp:float=0.0):
         "--temp", str(temp),
         "--color", "false"
     ]
-try:
-    out = subprocess.check_output(cmd, stderr=subprocess.STDOUT, text=True)
-except subprocess.CalledProcessError as e:
-out = e.output
-return out
+    try:
+        out = subprocess.check_output(cmd, stderr=subprocess.STDOUT, text=True)
+    except subprocess.CalledProcessError as e:
+        out = e.output
+    return out
 
 
 if __name__ == '__main__':

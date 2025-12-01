@@ -32,8 +32,11 @@ install:
 # Run FastAPI app
 run:
 	@if [ ! -d "$(VENV)" ]; then echo "❌ Virtual env not found! Run 'make env' first."; exit 1; fi
+	@echo "➡ Killing any process on port 8501..."
+	@lsof -ti:8501 | xargs kill -9 2>/dev/null || true
 	@echo "➡ Starting FastAPI server..."
-	. $(VENV)/bin/activate && uvicorn app:app --reload --port 8000
+	. $(VENV)/bin/activate && uvicorn app:app --reload --port 8001
+
 
 # Code formatting
 format:
