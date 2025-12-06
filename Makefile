@@ -1,5 +1,5 @@
 # -----------------------------------------
-#  Multi-RAG Project Makefile Sridhar
+#  Multi-RAG Project Makefile
 # -----------------------------------------
 
 # Python version that supports torch + transformers
@@ -36,13 +36,29 @@ install:
 	. $(VENV)/bin/activate && pip install -r requirements.txt
 	@echo "✔ All requirements installed."
 
-# Run FastAPI app
+# Run FastAPI app (port 8051)
 run:
 	@if [ ! -d "$(VENV)" ]; then echo "❌ Virtual env not found! Run 'make env' first."; exit 1; fi
-	@echo "➡ Killing any process on port 8501..."
-	@lsof -ti:8501 | xargs kill -9 2>/dev/null || true
+	@echo "➡ Killing any process on port 8051..."
+	@lsof -ti:8051 | xargs kill -9 2>/dev/null || true
 	@echo "➡ Starting FastAPI server..."
-	. $(VENV)/bin/activate && uvicorn app:app --reload --port 8501
+	. $(VENV)/bin/activate && uvicorn app:app --reload --port 8051
+
+# Run FastAPI app (port 8000)
+fastapi:
+	@if [ ! -d "$(VENV)" ]; then echo "❌ Virtual env not found! Run 'make env' first."; exit 1; fi
+	@echo "➡ Killing any process on port 8000..."
+	@lsof -ti:8000 | xargs kill -9 2>/dev/null || true
+	@echo "➡ Starting FastAPI server..."
+	. $(VENV)/bin/activate && uvicorn app:app --reload --port 8000
+
+# Run Streamlit app
+# Run Streamlit app
+streamlit:
+	@if [ ! -d "$(VENV)" ]; then echo "❌ Virtual env not found! Run 'make env' first."; exit 1; fi
+	@echo "➡ Starting Streamlit app..."
+	. $(VENV)/bin/activate && streamlit run app.py
+
 
 # Code formatting
 format:
@@ -54,23 +70,25 @@ lint:
 	@if [ ! -d "$(VENV)" ]; then echo "❌ Virtual env not found! Run 'make env' first."; exit 1; fi
 	. $(VENV)/bin/activate && flake8 .
 
-# Remove virtual environment (does not affect index or data)
+# Remove virtual environment
 clean:
 	@echo "➡ Removing virtual environment..."
 	rm -rf $(VENV)
 	@echo "✔ Removed virtual environment."
 
-# Full reset (rebuilds env and dependencies, does not delete index/data)
-reset: clean env install
+# Full reset
+reset: clean env install build-index
 	@echo "✔ Environment reset complete."
 
 # Help
 help:
 	@echo "Available commands:"
 	@echo "  make env            - Setup virtual environment"
-	@echo "  make build-index    - Build FAISS index. Run only first time or if data changed"
+	@echo "  make build-index    - Build FAISS index"
 	@echo "  make install        - Install dependencies"
-	@echo "  make run            - Run FastAPI app"
+	@echo "  make run            - Run FastAPI app (port 8051)"
+	@echo "  make fastapi        - Run FastAPI app (port 8000)"
+	@echo "  make streamlit      - Run Streamlit app"
 	@echo "  make format         - Format code"
 	@echo "  make lint           - Lint code"
 	@echo "  make clean          - Remove virtual environment"

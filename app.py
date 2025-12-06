@@ -9,8 +9,8 @@ q = st.text_area('Enter case summary or question', height=200)
 if st.button('Run'):
     if not q.strip():
         st.warning('Please enter a query')
-else:
-    with st.spinner('Running agent...'):
-        out = run_query(q)
-    st.markdown('### 🔎 Model Output')
-    st.code(out)
+    else:
+        with st.spinner('Running agent...'):
+            out = run_query(q)
+        st.markdown('### 🔎 Model Output')
+        st.code(out)

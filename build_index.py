@@ -11,7 +11,7 @@ from utils import list_text_files, read_text_file, save_docstore
 from embeddings_bge import embed
 
 
-def chunk_text(text, chunk_size=800, overlap=100):
+def chunk_text(text, chunk_size=400, overlap=100):
     words = text.split()
     if len(words) <= chunk_size:
         return [text]
